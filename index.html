@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avish Uparikar | AI & Software Engineer</title>
+    <meta name="description" content="Next-level futuristic 3D portfolio website of Avish Uparikar. AI Developer, Java Developer, Python Enthusiast.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;700&family=Inter:wght@300;400;600;800;900&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neon: {
+                            blue: '#00f3ff',
+                            pink: '#ff00ea',
+                            purple: '#7000ff',
+                            green: '#00ff88'
+                        },
+                        dark: {
+                            bg: '#030305',
+                            surface: '#0a0a10',
+                            card: 'rgba(15, 15, 25, 0.4)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                        display: ['Outfit', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background-color: #030305;
+            color: #ffffff;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            cursor: none; /* Custom cursor */
+        }
+        
+        .font-display { font-family: 'Outfit', sans-serif; }
+        .font-mono { font-family: 'Fira Code', monospace; }
+
+        .glass-panel {
+            background: rgba(10, 10, 15, 0.5);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-panel-hover:hover {
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.15), inset 0 0 15px rgba(0, 243, 255, 0.05);
+        }
+
+        .text-glow-blue { text-shadow: 0 0 15px rgba(0, 243, 255, 0.8), 0 0 30px rgba(0, 243, 255, 0.4); }
+        .text-glow-pink { text-shadow: 0 0 15px rgba(255, 0, 234, 0.8), 0 0 30px rgba(255, 0, 234, 0.4); }
+        .text-glow-purple { text-shadow: 0 0 15px rgba(112, 0, 255, 0.8), 0 0 30px rgba(112, 0, 255, 0.4); }
+        
+        .gradient-text {
+            background: linear-gradient(to right, #00f3ff, #ff00ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Animated Grid Background */
+        .cyber-grid {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+            animation: grid-move 20s linear infinite;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes grid-move {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 40px; }
+        }
+
+        /* Matrix Rain Canvas */
+        #matrix-canvas {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -3; opacity: 0.1; pointer-events: none;
+        }
+
+        /* ThreeJS Canvas */
+        #three-canvas {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -2; pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #030305; }
+        ::-webkit-scrollbar-thumb { background: #7000ff; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00f3ff; }
+
+        /* Tech Icons Orbit */
+        .orbit-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 1px dashed rgba(0, 243, 255, 0.3);
+            animation: spin 20s linear infinite;
+        }
+        .orbit-icon {
+            position: absolute;
+            top: 50%; left: 50%;
+            margin: -20px;
+            width: 40px; height: 40px;
+            background: #0a0a10;
+            border: 1px solid #00f3ff;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+            animation: spin-reverse 20s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes spin-reverse { 100% { transform: rotate(-360deg); } }
+
+    </style>
+
+    <!-- Dependencies -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Lucide Icons (Standalone via unpkg using umd if available, but since we can't easily import lucide-react, we'll use SVGs or FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="root"></div>
+    <canvas id="matrix-canvas"></canvas>
+    <canvas id="three-canvas"></canvas>
+
+    <script type="text/babel" data-type="module">
+        const { useState, useEffect, useRef } = React;
+        const { motion, AnimatePresence, useScroll, useTransform } = window.Motion;
+
+        // --- Custom Hooks & Global Effects ---
+
+        const useMousePosition = () => {
+            const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+            useEffect(() => {
+                const updateMousePosition = ev => setMousePosition({ x: ev.clientX, y: ev.clientY });
+                window.addEventListener('mousemove', updateMousePosition);
+                return () => window.removeEventListener('mousemove', updateMousePosition);
+            }, []);
+            return mousePosition;
+        };
+
+        const CursorGlow = () => {
+            const { x, y } = useMousePosition();
+            return (
+                <motion.div
+                    className="fixed top-0 left-0 w-8 h-8 rounded-full pointer-events-none z-50 mix-blend-screen"
+                    style={{ background: 'radial-gradient(circle, rgba(0,243,255,0.8) 0%, rgba(0,0,0,0) 70%)' }}
+                    animate={{ x: x - 16, y: y - 16 }}
+                    transition={{ type: "tween", ease: "backOut", duration: 0.1 }}
+                />
+            );
+        };
+
+        // --- Background Systems ---
+
+        const MatrixRain = () => {
+            useEffect(() => {
+                const canvas = document.getElementById('matrix-canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+
+                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()_+-=~[]{}|;:,.<>?/\\';
+                const fontSize = 14;
+                const columns = canvas.width / fontSize;
+                const drops = Array(Math.floor(columns)).fill(1);
+
+                const draw = () => {
+                    ctx.fillStyle = 'rgba(3, 3, 5, 0.05)';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    
+                    ctx.fillStyle = '#00f3ff';
+                    ctx.font = fontSize + 'px monospace';
+                    
+                    for (let i = 0; i < drops.length; i++) {
+                        const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                        
+                        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                            drops[i] = 0;
+                        }
+                        drops[i]++;
+                    }
+                };
+
+                const interval = setInterval(draw, 33);
+                
+                const resize = () => {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                };
+                window.addEventListener('resize', resize);
+                
+                return () => {
+                    clearInterval(interval);
+                    window.removeEventListener('resize', resize);
+                };
+            }, []);
+            return null;
+        };
+
+        const ThreeBackground = () => {
+            useEffect(() => {
+                const canvas = document.getElementById('three-canvas');
+                const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+                camera.position.z = 30;
+
+                // Particles
+                const particlesGeometry = new THREE.BufferGeometry();
+                const particlesCount = 1500;
+                const posArray = new Float32Array(particlesCount * 3);
+                
+                for(let i = 0; i < particlesCount * 3; i++) {
+                    posArray[i] = (Math.random() - 0.5) * 100;
+                }
+                
+                particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+                const material = new THREE.PointsMaterial({
+                    size: 0.1,
+                    color: 0x00f3ff,
+                    transparent: true,
+                    opacity: 0.8,
+                    blending: THREE.AdditiveBlending
+                });
+                
+                const particlesMesh = new THREE.Points(particlesGeometry, material);
+                scene.add(particlesMesh);
+
+                // Animated Torus
+                const torusGeo = new THREE.TorusGeometry(15, 0.02, 16, 100);
+                const torusMat = new THREE.MeshBasicMaterial({ color: 0xff00ea, transparent: true, opacity: 0.2, wireframe: true });
+                const torus = new THREE.Mesh(torusGeo, torusMat);
+                torus.rotation.x = Math.PI / 2;
+                scene.add(torus);
+                
+                const torus2Geo = new THREE.TorusGeometry(20, 0.05, 16, 100);
+                const torus2Mat = new THREE.MeshBasicMaterial({ color: 0x7000ff, transparent: true, opacity: 0.1, wireframe: true });
+                const torus2 = new THREE.Mesh(torus2Geo, torus2Mat);
+                scene.add(torus2);
+
+                let mouseX = 0;
+                let mouseY = 0;
+                const handleMouseMove = (event) => {
+                    mouseX = event.clientX / window.innerWidth - 0.5;
+                    mouseY = event.clientY / window.innerHeight - 0.5;
+                };
+                window.addEventListener('mousemove', handleMouseMove);
+
+                const animate = () => {
+                    requestAnimationFrame(animate);
+                    particlesMesh.rotation.y += 0.001;
+                    particlesMesh.rotation.x += 0.0005;
+                    
+                    torus.rotation.z += 0.002;
+                    torus2.rotation.y += 0.001;
+                    torus2.rotation.x += 0.001;
+
+                    // Parallax effect
+                    camera.position.x += (mouseX * 5 - camera.position.x) * 0.05;
+                    camera.position.y += (-mouseY * 5 - camera.position.y) * 0.05;
+                    camera.lookAt(scene.position);
+
+                    renderer.render(scene, camera);
+                };
+                animate();
+
+                const handleResize = () => {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                };
+                window.addEventListener('resize', handleResize);
+                
+                return () => {
+                    window.removeEventListener('mousemove', handleMouseMove);
+                    window.removeEventListener('resize', handleResize);
+                    renderer.dispose();
+                };
+            }, []);
+            return null;
+        };
+
+        // --- UI Components ---
+
+        const LoadingScreen = ({ onComplete }) => {
+            const [progress, setProgress] = useState(0);
+            const [text, setText] = useState("Initializing AVISH OS...");
+            
+            useEffect(() => {
+                const logs = [
+                    "Loading core modules...",
+                    "Establishing neural link...",
+                    "Bypassing security protocols...",
+                    "Engaging antigravity engines...",
+                    "System Ready."
+                ];
+                
+                let currentProg = 0;
+                const interval = setInterval(() => {
+                    currentProg += Math.random() * 15;
+                    if (currentProg > 100) currentProg = 100;
+                    setProgress(currentProg);
+                    
+                    if (currentProg > 20 && currentProg < 40) setText(logs[0]);
+                    else if (currentProg > 40 && currentProg < 60) setText(logs[1]);
+                    else if (currentProg > 60 && currentProg < 80) setText(logs[2]);
+                    else if (currentProg > 80 && currentProg < 99) setText(logs[3]);
+                    else if (currentProg >= 100) {
+                        setText(logs[4]);
+                        clearInterval(interval);
+                        setTimeout(onComplete, 800);
+                    }
+                }, 200);
+                
+                return () => clearInterval(interval);
+            }, [onComplete]);
+
+            return (
+                <motion.div 
+                    className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-dark-bg font-mono"
+                    exit={{ opacity: 0, y: -50, filter: "blur(10px)" }}
+                    transition={{ duration: 0.8, ease: "easeInOut" }}
+                >
+                    <div className="w-80 max-w-full px-6">
+                        <motion.div 
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            className="text-neon-blue mb-2 text-sm uppercase tracking-widest flex justify-between"
+                        >
+                            <span>{text}</span>
+                            <span>{Math.floor(progress)}%</span>
+                        </motion.div>
+                        <div className="h-1 w-full bg-dark-surface border border-neon-blue/30 rounded-full overflow-hidden relative shadow-[0_0_15px_rgba(0,243,255,0.3)]">
+                            <motion.div 
+                                className="h-full bg-neon-blue"
+                                style={{ width: `${progress}%`, boxShadow: "0 0 10px #00f3ff" }}
+                                layout
+                            />
+                        </div>
+                        
+                        {/* Digital Soundwave Visual */}
+                        <div className="flex gap-1 justify-center mt-8 h-12 items-end">
+                            {[...Array(20)].map((_, i) => (
+                                <motion.div
+                                    key={i}
+                                    className="w-1 bg-neon-pink rounded-t-sm"
+                                    animate={{ 
+                                        height: [
+                                            Math.random() * 40 + 5, 
+                                            Math.random() * 40 + 5, 
+                                            Math.random() * 40 + 5
+                                        ] 
+                                    }}
+                                    transition={{ duration: 0.5, repeat: Infinity, repeatType: "mirror", delay: i * 0.05 }}
+                                />
+                            ))}
+                        </div>
+                    </div>
+                </motion.div>
+            );
+        };
+
+        const NavBar = () => {
+            return (
+                <motion.nav 
+                    initial={{ y: -100, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 0.8, delay: 0.5 }}
+                    className="fixed top-0 left-0 w-full z-40 px-6 py-4 flex justify-between items-center bg-gradient-to-b from-dark-bg/90 to-transparent backdrop-blur-sm"
+                >
+                    <div className="text-2xl font-display font-black tracking-tighter flex items-center gap-2">
+                        <span className="text-white">AVISH</span>
+                        <span className="text-neon-blue">OS</span>
+                        <div className="w-2 h-2 rounded-full bg-neon-pink animate-pulse"></div>
+                    </div>
+                    
+                    <div className="hidden md:flex gap-8 font-mono text-sm tracking-widest text-gray-400">
+                        {['ABOUT', 'EDUCATION', 'SKILLS', 'PROJECTS', 'CONTACT'].map((item) => (
+                            <a key={item} href={`#${item.toLowerCase()}`} className="hover:text-neon-blue transition-colors duration-300 relative group">
+                                {item}
+                                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-neon-blue transition-all duration-300 group-hover:w-full shadow-[0_0_8px_#00f3ff]"></span>
+                            </a>
+                        ))}
+                    </div>
+                    
+                    <a href="#contact" className="glass-panel px-4 py-2 rounded-sm text-neon-blue font-mono text-sm border-neon-blue/30 hover:border-neon-blue hover:shadow-[0_0_15px_rgba(0,243,255,0.4)] transition-all">
+                        INITIATE_CONTACT()
+                    </a>
+                </motion.nav>
+            );
+        };
+
+        const TypewriterEffect = ({ text, delay = 0 }) => {
+            const [displayText, setDisplayText] = useState('');
+            
+            useEffect(() => {
+                let i = 0;
+                const timer = setTimeout(() => {
+                    const typing = setInterval(() => {
+                        setDisplayText(text.substring(0, i + 1));
+                        i++;
+                        if (i >= text.length) clearInterval(typing);
+                    }, 50);
+                    return () => clearInterval(typing);
+                }, delay);
+                return () => clearTimeout(timer);
+            }, [text, delay]);
+            
+            return (
+                <span className="inline-block">
+                    {displayText}
+                    <motion.span 
+                        animate={{ opacity: [1, 0] }} 
+                        transition={{ repeat: Infinity, duration: 0.8 }}
+                        className="inline-block w-2 md:w-3 h-[1em] bg-neon-pink ml-1 align-middle"
+                    />
+                </span>
+            );
+        };
+
+        // --- Main Sections ---
+
+        const HeroSection = () => {
+            return (
+                <section id="home" className="min-h-screen relative flex items-center justify-center pt-20 overflow-hidden">
+                    <div className="absolute inset-0 cyber-grid"></div>
+                    
+                    <div className="container mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10">
+                        
+                        <div className="order-2 lg:order-1 flex flex-col gap-6">
+                            <motion.div
+                                initial={{ opacity: 0, x: -50 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.8, delay: 0.5 }}
+                                className="inline-block glass-panel px-4 py-2 rounded-full w-fit border-neon-blue/30 flex items-center gap-2"
+                            >
+                                <div className="w-2 h-2 rounded-full bg-neon-green shadow-[0_0_8px_#00ff88] animate-pulse"></div>
+                                <span className="font-mono text-xs text-neon-green tracking-widest">SYSTEM ONLINE // STATUS: OPTIMAL</span>
+                            </motion.div>
+                            
+                            <h1 className="text-5xl md:text-7xl font-display font-black leading-tight">
+                                <span className="block text-gray-300">Hi, I'm</span>
+                                <span className="block gradient-text text-glow-blue pb-2">Avish Uparikar</span>
+                            </h1>
+                            
+                            <h2 className="text-xl md:text-3xl font-mono text-gray-400 h-20 md:h-12">
+                                <TypewriterEffect text="Computer Science & Engineering Student" delay={1000} />
+                            </h2>
+                            
+                            <motion.p 
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ delay: 2.5 }}
+                                className="text-lg text-gray-400 max-w-lg leading-relaxed border-l-2 border-neon-purple pl-4"
+                            >
+                                <span className="text-white">AI Developer</span> • <span className="text-white">Java Developer</span> • <span className="text-white">Python Enthusiast</span>
+                            </motion.p>
+                            
+                            <motion.div 
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 3, duration: 0.5 }}
+                                className="flex flex-wrap gap-4 mt-4"
+                            >
+                                <a href="#projects" className="relative px-8 py-3 bg-neon-blue text-dark-bg font-bold font-mono tracking-wider overflow-hidden group">
+                                    <span className="relative z-10">VIEW PROJECTS</span>
+                                    <div className="absolute inset-0 bg-white translate-y-[100%] group-hover:translate-y-0 transition-transform duration-300"></div>
+                                    <div className="absolute inset-0 shadow-[0_0_20px_#00f3ff] mix-blend-screen pointer-events-none"></div>
+                                </a>
+                                
+                                <a href="#contact" className="px-8 py-3 glass-panel text-white font-bold font-mono tracking-wider border-neon-pink/50 hover:border-neon-pink hover:bg-neon-pink/10 transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,0,234,0.3)]">
+                                    HIRE ME
+                                </a>
+                                
+                                <a href="#" className="flex items-center gap-2 px-6 py-3 glass-panel text-gray-300 font-mono text-sm hover:text-white transition-colors group">
+                                    <i className="fa-solid fa-download group-hover:text-neon-green transition-colors"></i>
+                                    RESUME
+                                </a>
+                            </motion.div>
+                        </div>
+                        
+                        <div className="order-1 lg:order-2 flex justify-center items-center relative">
+                            <motion.div
+                                initial={{ scale: 0.8, opacity: 0 }}
+                                animate={{ scale: 1, opacity: 1 }}
+                                transition={{ duration: 1, delay: 0.8, type: "spring" }}
+                                className="relative w-72 h-72 md:w-96 md:h-96"
+                            >
+                                {/* Glowing rings */}
+                                <div className="absolute inset-0 rounded-full border-2 border-neon-blue/30 border-dashed animate-[spin_10s_linear_infinite]"></div>
+                                <div className="absolute inset-4 rounded-full border border-neon-pink/40 animate-[spin_15s_linear_infinite_reverse]"></div>
+                                <div className="absolute inset-8 rounded-full border border-neon-purple/50 animate-[spin_20s_linear_infinite]"></div>
+                                
+                                {/* Image Container */}
+                                <div className="absolute inset-2 rounded-full overflow-hidden glass-panel border-2 border-neon-blue/50 p-2 shadow-[0_0_50px_rgba(0,243,255,0.3)]">
+                                    <div className="w-full h-full rounded-full overflow-hidden relative">
+                                        <div className="absolute inset-0 bg-gradient-to-tr from-neon-purple/20 to-neon-blue/20 mix-blend-overlay z-10"></div>
+                                        <img 
+                                            src="assets/avish_portrait.png" 
+                                            alt="Avish Uparikar" 
+                                            className="w-full h-full object-cover scale-110"
+                                            onError={(e) => {
+                                                e.target.src = 'https://via.placeholder.com/400x400/030305/00f3ff?text=AVISH';
+                                            }}
+                                        />
+                                    </div>
+                                </div>
+                                
+                                {/* Floating Badges */}
+                                <motion.div 
+                                    animate={{ y: [-10, 10, -10] }}
+                                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                                    className="absolute -right-4 top-20 glass-panel px-4 py-2 rounded-lg border-neon-pink/50 flex items-center gap-2"
+                                >
+                                    <i className="fa-solid fa-microchip text-neon-pink"></i>
+                                    <span className="font-mono text-xs">AI ENG.</span>
+                                </motion.div>
+                                
+                                <motion.div 
+                                    animate={{ y: [10, -10, 10] }}
+                                    transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                                    className="absolute -left-8 bottom-20 glass-panel px-4 py-2 rounded-lg border-neon-green/50 flex items-center gap-2"
+                                >
+                                    <i className="fa-brands fa-java text-neon-green text-xl"></i>
+                                    <span className="font-mono text-xs">JAVA DEV</span>
+                                </motion.div>
+                            </motion.div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        const SectionHeading = ({ title, subtitle, number }) => (
+            <div className="mb-16 relative">
+                <div className="flex items-end gap-4">
+                    <span className="text-4xl md:text-6xl font-black font-display text-transparent bg-clip-text bg-gradient-to-b from-gray-800 to-transparent select-none">
+                        {number}
+                    </span>
+                    <div>
+                        <h3 className="text-sm font-mono text-neon-pink tracking-[0.3em] uppercase mb-2">{subtitle}</h3>
+                        <h2 className="text-4xl md:text-5xl font-display font-bold text-glow-blue">{title}</h2>
+                    </div>
+                </div>
+                <div className="w-full h-px bg-gradient-to-r from-neon-blue/50 via-neon-purple/20 to-transparent mt-6 relative">
+                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-neon-blue rounded-full shadow-[0_0_10px_#00f3ff]"></div>
+                </div>
+            </div>
+        );
+
+        const AboutSection = () => {
+            return (
+                <section id="about" className="py-24 relative z-10 container mx-auto px-6">
+                    <SectionHeading number="01" subtitle="System Log" title="About Me" />
+                    
+                    <div className="grid lg:grid-cols-2 gap-16 items-center">
+                        <motion.div 
+                            initial={{ opacity: 0, y: 50 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.8 }}
+                            className="glass-panel p-8 rounded-2xl border-l-4 border-l-neon-blue relative group"
+                        >
+                            <div className="absolute -top-4 -right-4 text-6xl text-neon-blue/10 font-black font-mono">"</div>
+                            <p className="text-lg text-gray-300 leading-relaxed font-sans relative z-10">
+                                I’m a passionate <strong className="text-neon-blue font-medium">Computer Science & Engineering student</strong> from Bhandara, Maharashtra, India. 
+                            </p>
+                            <p className="text-lg text-gray-300 leading-relaxed font-sans mt-4 relative z-10">
+                                I love building futuristic applications using <strong className="text-neon-pink font-medium">Java, Python, and Android development technologies</strong>. 
+                                I enjoy solving real-world problems through innovative software and AI-powered experiences.
+                            </p>
+                            
+                            <div className="mt-8 flex gap-4">
+                                <div className="p-3 bg-dark-bg/80 border border-gray-800 rounded-lg flex-1 text-center group-hover:border-neon-blue/50 transition-colors">
+                                    <h4 className="text-neon-blue font-mono font-bold text-2xl">3+</h4>
+                                    <p className="text-xs text-gray-500 font-mono mt-1 uppercase">Core Skills</p>
+                                </div>
+                                <div className="p-3 bg-dark-bg/80 border border-gray-800 rounded-lg flex-1 text-center group-hover:border-neon-pink/50 transition-colors">
+                                    <h4 className="text-neon-pink font-mono font-bold text-2xl">5+</h4>
+                                    <p className="text-xs text-gray-500 font-mono mt-1 uppercase">Projects</p>
+                                </div>
+                            </div>
+                        </motion.div>
+                        
+                        <div className="relative h-[400px] flex justify-center items-center perspective-1000">
+                            {/* Rotating Geometric Hologram */}
+                            <motion.div 
+                                animate={{ rotateY: 360, rotateX: 360 }}
+                                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                                className="w-64 h-64 relative transform-style-preserve-3d"
+                            >
+                                <div className="absolute inset-0 border-2 border-neon-blue/40 rounded-xl" style={{ transform: 'translateZ(50px)' }}></div>
+                                <div className="absolute inset-0 border-2 border-neon-pink/40 rounded-xl" style={{ transform: 'translateZ(-50px)' }}></div>
+                                <div className="absolute inset-0 border-2 border-neon-purple/40 rounded-xl" style={{ transform: 'rotateY(90deg) translateZ(50px)' }}></div>
+                                <div className="absolute inset-0 border-2 border-neon-green/40 rounded-xl" style={{ transform: 'rotateX(90deg) translateZ(50px)' }}></div>
+                                
+                                <div className="absolute inset-0 flex items-center justify-center">
+                                    <i className="fa-solid fa-brain text-6xl text-white drop-shadow-[0_0_20px_#7000ff]"></i>
+                                </div>
+                            </motion.div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        const EducationSection = () => {
+            return (
+                <section id="education" className="py-24 relative z-10 container mx-auto px-6">
+                    <SectionHeading number="02" subtitle="Memory Banks" title="Education" />
+                    
+                    <div className="relative max-w-3xl mx-auto">
+                        {/* Vertical Line */}
+                        <div className="absolute left-[20px] md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-neon-blue via-neon-pink to-transparent md:-translate-x-1/2"></div>
+                        
+                        <motion.div 
+                            initial={{ opacity: 0, y: 50 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            className="relative flex flex-col md:flex-row items-center md:justify-between w-full mb-12"
+                        >
+                            <div className="hidden md:block w-5/12"></div>
+                            
+                            <div className="absolute left-0 md:left-1/2 w-10 h-10 rounded-full bg-dark-bg border-2 border-neon-blue -translate-x-[5px] md:-translate-x-1/2 flex items-center justify-center z-10 shadow-[0_0_15px_#00f3ff]">
+                                <i className="fa-solid fa-graduation-cap text-neon-blue text-sm"></i>
+                            </div>
+                            
+                            <div className="w-full pl-16 md:pl-0 md:w-5/12">
+                                <div className="glass-panel p-6 rounded-xl border-t-2 border-neon-blue glass-panel-hover transition-all">
+                                    <span className="font-mono text-neon-blue text-sm mb-2 block">2021 — Present</span>
+                                    <h3 className="text-xl font-display font-bold text-white mb-1">Diploma in Computer Science & Eng.</h3>
+                                    <h4 className="text-gray-400 text-sm mb-3">Brahmanand Karanjekar Institute of Technology, Sakoli</h4>
+                                    <div className="inline-block px-3 py-1 bg-neon-blue/10 border border-neon-blue/30 rounded text-neon-blue font-mono text-xs shadow-[inset_0_0_10px_rgba(0,243,255,0.2)]">
+                                        CURRENTLY IN 3RD YEAR
+                                    </div>
+                                </div>
+                            </div>
+                        </motion.div>
+                        
+                        <motion.div 
+                            initial={{ opacity: 0, y: 50 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            className="relative flex flex-col md:flex-row items-center md:justify-between w-full mb-12"
+                        >
+                            <div className="w-full pl-16 md:pl-0 md:w-5/12 md:text-right">
+                                <div className="glass-panel p-6 rounded-xl border-t-2 border-neon-pink glass-panel-hover transition-all">
+                                    <span className="font-mono text-neon-pink text-sm mb-2 block">2026</span>
+                                    <h3 className="text-xl font-display font-bold text-white mb-1">1st Position</h3>
+                                    <h4 className="text-gray-400 text-sm mb-3">Tech-Manthan / Tech-Vichar</h4>
+                                    <p className="text-gray-500 text-sm leading-relaxed">Inter-Polytechnic State Level Project & Technical Presentation Competition</p>
+                                </div>
+                            </div>
+                            
+                            <div className="absolute left-0 md:left-1/2 w-10 h-10 rounded-full bg-dark-bg border-2 border-neon-pink -translate-x-[5px] md:-translate-x-1/2 flex items-center justify-center z-10 shadow-[0_0_15px_#ff00ea]">
+                                <i className="fa-solid fa-trophy text-neon-pink text-sm"></i>
+                            </div>
+                            
+                            <div className="hidden md:block w-5/12"></div>
+                        </motion.div>
+
+                        <motion.div 
+                            initial={{ opacity: 0, y: 50 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            className="relative flex flex-col md:flex-row items-center md:justify-between w-full"
+                        >
+                            <div className="hidden md:block w-5/12"></div>
+                            
+                            <div className="absolute left-0 md:left-1/2 w-10 h-10 rounded-full bg-dark-bg border-2 border-neon-purple -translate-x-[5px] md:-translate-x-1/2 flex items-center justify-center z-10 shadow-[0_0_15px_#7000ff]">
+                                <i className="fa-solid fa-certificate text-neon-purple text-sm"></i>
+                            </div>
+                            
+                            <div className="w-full pl-16 md:pl-0 md:w-5/12">
+                                <div className="glass-panel p-6 rounded-xl border-t-2 border-neon-purple glass-panel-hover transition-all">
+                                    <span className="font-mono text-neon-purple text-sm mb-2 block">Certification</span>
+                                    <h3 className="text-xl font-display font-bold text-white mb-1">Certificate of Excellence</h3>
+                                    <h4 className="text-gray-400 text-sm">G H Raisoni Skill Tech University</h4>
+                                </div>
+                            </div>
+                        </motion.div>
+                    </div>
+                </section>
+            );
+        };
+
+        const SkillsSection = () => {
+            const skillCategories = [
+                { title: 'Languages', color: 'blue', items: ['Java', 'Python'] },
+                { title: 'Technical', color: 'pink', items: ['Data Structures', 'Problem Solving'] },
+                { title: 'Development', color: 'purple', items: ['Android Dev', 'UI Design'] }
+            ];
+
+            return (
+                <section id="skills" className="py-24 relative z-10 container mx-auto px-6 overflow-hidden">
+                    <SectionHeading number="03" subtitle="Arsenal" title="Core Skills" />
+                    
+                    <div className="grid lg:grid-cols-2 gap-16 items-center">
+                        <div className="flex flex-col gap-8">
+                            {skillCategories.map((category, i) => (
+                                <motion.div 
+                                    key={i}
+                                    initial={{ opacity: 0, x: -50 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: i * 0.2 }}
+                                    className="glass-panel p-6 rounded-xl relative overflow-hidden group"
+                                >
+                                    <div className={`absolute top-0 left-0 w-1 h-full bg-neon-${category.color}`}></div>
+                                    <h3 className="font-mono text-xl text-white mb-4 flex items-center gap-2">
+                                        <i className="fa-solid fa-code text-gray-500 group-hover:text-white transition-colors"></i> 
+                                        {category.title}
+                                    </h3>
+                                    <div className="flex flex-wrap gap-3">
+                                        {category.items.map((skill, j) => (
+                                            <div key={j} className={`px-4 py-2 bg-dark-bg/80 border border-neon-${category.color}/30 rounded-full font-sans text-sm hover:bg-neon-${category.color}/10 hover:border-neon-${category.color} hover:shadow-[0_0_10px_rgba(var(--tw-colors-neon-${category.color}),0.5)] transition-all cursor-default`}>
+                                                {skill}
+                                            </div>
+                                        ))}
+                                    </div>
+                                </motion.div>
+                            ))}
+                        </div>
+                        
+                        <div className="flex justify-center items-center h-[500px] relative hidden lg:flex">
+                            {/* Antigravity Hologram Skill System */}
+                            <div className="absolute w-full h-full perspective-1000 flex items-center justify-center">
+                                <div className="w-64 h-64 rounded-full border border-neon-blue/20 absolute shadow-[inset_0_0_50px_rgba(0,243,255,0.1)]"></div>
+                                <div className="w-96 h-96 rounded-full border border-neon-pink/20 absolute shadow-[inset_0_0_50px_rgba(255,0,234,0.1)] animate-[spin_40s_linear_infinite_reverse]"></div>
+                                
+                                <div className="relative w-32 h-32 rounded-full bg-dark-bg flex items-center justify-center z-10 border border-white/10 shadow-[0_0_50px_rgba(255,255,255,0.1)]">
+                                    <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-neon-blue/20 to-neon-pink/20 animate-pulse"></div>
+                                    <span className="font-display font-black text-2xl tracking-widest bg-clip-text text-transparent bg-gradient-to-r from-neon-blue to-neon-pink z-10">CORE</span>
+                                </div>
+
+                                {/* Orbiting Icons */}
+                                <div className="absolute w-[300px] h-[300px] animate-[spin_15s_linear_infinite]">
+                                    <div className="absolute top-0 left-1/2 -ml-6 -mt-6 w-12 h-12 glass-panel rounded-full flex items-center justify-center border-neon-blue animate-[spin_15s_linear_infinite_reverse] shadow-[0_0_15px_#00f3ff]">
+                                        <i className="fa-brands fa-java text-neon-blue text-xl"></i>
+                                    </div>
+                                    <div className="absolute bottom-0 left-1/2 -ml-6 -mb-6 w-12 h-12 glass-panel rounded-full flex items-center justify-center border-neon-pink animate-[spin_15s_linear_infinite_reverse] shadow-[0_0_15px_#ff00ea]">
+                                        <i className="fa-brands fa-python text-neon-pink text-xl"></i>
+                                    </div>
+                                </div>
+                                
+                                <div className="absolute w-[450px] h-[450px] animate-[spin_25s_linear_infinite_reverse]">
+                                    <div className="absolute top-1/2 right-0 -mr-6 -mt-6 w-12 h-12 glass-panel rounded-full flex items-center justify-center border-neon-green animate-[spin_25s_linear_infinite] shadow-[0_0_15px_#00ff88]">
+                                        <i className="fa-brands fa-android text-neon-green text-xl"></i>
+                                    </div>
+                                    <div className="absolute top-1/2 left-0 -ml-6 -mt-6 w-12 h-12 glass-panel rounded-full flex items-center justify-center border-neon-purple animate-[spin_25s_linear_infinite] shadow-[0_0_15px_#7000ff]">
+                                        <i className="fa-solid fa-layer-group text-neon-purple text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        const ProjectCard = ({ title, type, desc, features, color, img, delay }) => {
+            const cardRef = useRef(null);
+            
+            const handleMouseMove = (e) => {
+                if(!cardRef.current) return;
+                const rect = cardRef.current.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -10;
+                const rotateY = ((x - centerX) / centerX) * 10;
+                
+                cardRef.current.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            };
+            
+            const handleMouseLeave = () => {
+                if(!cardRef.current) return;
+                cardRef.current.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+            };
+
+            return (
+                <motion.div 
+                    initial={{ opacity: 0, y: 50 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-100px" }}
+                    transition={{ duration: 0.6, delay }}
+                    className="group"
+                >
+                    <div 
+                        ref={cardRef}
+                        onMouseMove={handleMouseMove}
+                        onMouseLeave={handleMouseLeave}
+                        className={`glass-panel rounded-2xl overflow-hidden border border-gray-800 transition-all duration-300 ease-out flex flex-col h-full hover:border-neon-${color}/50 hover:shadow-[0_0_30px_rgba(var(--tw-colors-neon-${color}),0.2)]`}
+                        style={{ transformStyle: 'preserve-3d' }}
+                    >
+                        {/* Image Container */}
+                        <div className="h-48 md:h-64 w-full relative overflow-hidden bg-dark-surface" style={{ transform: 'translateZ(20px)' }}>
+                            <div className={`absolute inset-0 bg-neon-${color}/20 mix-blend-overlay z-10 group-hover:opacity-0 transition-opacity duration-500`}></div>
+                            <img 
+                                src={img} 
+                                alt={title} 
+                                className="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
+                                onError={(e) => {
+                                    e.target.src = `https://via.placeholder.com/800x600/0a0a10/333333?text=${title.replace(' ', '+')}`;
+                                }}
+                            />
+                            <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-dark-bg to-transparent z-20"></div>
+                        </div>
+                        
+                        {/* Content */}
+                        <div className="p-6 md:p-8 flex-1 flex flex-col relative z-30" style={{ transform: 'translateZ(30px)' }}>
+                            <span className={`font-mono text-xs text-neon-${color} mb-2 tracking-widest uppercase`}>{type}</span>
+                            <h3 className="text-2xl font-display font-bold text-white mb-4 group-hover:text-glow-blue transition-all">{title}</h3>
+                            <p className="text-gray-400 text-sm mb-6 flex-1">{desc}</p>
+                            
+                            <ul className="space-y-2 mb-8 border-t border-gray-800/50 pt-4">
+                                {features.map((feat, i) => (
+                                    <li key={i} className="flex items-start gap-2 text-xs text-gray-500 font-mono">
+                                        <i className={`fa-solid fa-check text-neon-${color} mt-0.5`}></i>
+                                        {feat}
+                                    </li>
+                                ))}
+                            </ul>
+                            
+                            <div className="flex gap-4 mt-auto">
+                                <a href="#" className={`flex-1 py-2 text-center text-xs font-mono text-white bg-white/5 hover:bg-neon-${color}/20 border border-white/10 hover:border-neon-${color}/50 rounded transition-all`}>
+                                    GITHUB
+                                </a>
+                                <a href="#" className={`flex-1 py-2 text-center text-xs font-mono text-dark-bg bg-neon-${color} rounded hover:shadow-[0_0_15px_rgba(var(--tw-colors-neon-${color}),0.5)] transition-all font-bold`}>
+                                    LIVE PREVIEW
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </motion.div>
+            );
+        };
+
+        const ProjectsSection = () => {
+            const projects = [
+                {
+                    title: "Cyber Raksha",
+                    type: "Mobile Antivirus App",
+                    desc: "A comprehensive mobile security application designed to protect users from modern digital threats with AI integration.",
+                    features: ["AI chat assistant for security guidance", "Threat detection system", "Cybersecurity alerts", "User-friendly interface"],
+                    color: "blue",
+                    img: "assets/cyber_raksha.png",
+                    delay: 0
+                },
+                {
+                    title: "Pashupatinath",
+                    type: "Animal Health Scanner",
+                    desc: "An innovative agricultural tech app aimed at supporting rural farming communities by diagnosing livestock health.",
+                    features: ["Scan cows and buffaloes", "Disease prediction", "Health analysis", "Rural farming support system"],
+                    color: "green",
+                    img: "assets/pashupatinath.png",
+                    delay: 0.2
+                },
+                {
+                    title: "Tic Tac Toe",
+                    type: "Android Game App",
+                    desc: "A sleek, responsive mobile implementation of the classic game with smart logic and interactive UI.",
+                    features: ["Interactive UI", "Smart game logic", "Responsive gameplay"],
+                    color: "pink",
+                    img: "assets/tictactoe.png",
+                    delay: 0.4
+                }
+            ];
+
+            return (
+                <section id="projects" className="py-24 relative z-10 container mx-auto px-6">
+                    <SectionHeading number="04" subtitle="Protocols" title="Deployed Projects" />
+                    
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        {projects.map((p, i) => <ProjectCard key={i} {...p} />)}
+                    </div>
+                </section>
+            );
+        };
+
+        const ContactSection = () => {
+            return (
+                <section id="contact" className="py-24 relative z-10 container mx-auto px-6 mb-20">
+                    <SectionHeading number="05" subtitle="Transmission" title="Initiate Contact" />
+                    
+                    <div className="grid lg:grid-cols-5 gap-12 glass-panel rounded-3xl p-8 md:p-12 border border-gray-800 relative overflow-hidden">
+                        {/* Background glow for panel */}
+                        <div className="absolute top-0 right-0 w-64 h-64 bg-neon-pink/10 rounded-full blur-[100px] pointer-events-none"></div>
+                        <div className="absolute bottom-0 left-0 w-64 h-64 bg-neon-blue/10 rounded-full blur-[100px] pointer-events-none"></div>
+                        
+                        <div className="lg:col-span-2 flex flex-col h-full relative z-10">
+                            <h3 className="text-3xl font-display font-bold text-white mb-2">Initialize Link</h3>
+                            <p className="text-gray-400 font-sans mb-8 text-sm">Open a secure channel to discuss opportunities, collaborations, or AI implementations.</p>
+                            
+                            <div className="space-y-6 mt-auto">
+                                <a href="mailto:avishuparkar@gmail.com" className="flex items-center gap-4 group">
+                                    <div className="w-12 h-12 rounded-full border border-gray-800 flex items-center justify-center group-hover:border-neon-blue group-hover:shadow-[0_0_15px_rgba(0,243,255,0.3)] transition-all bg-dark-bg">
+                                        <i className="fa-solid fa-envelope text-gray-400 group-hover:text-neon-blue transition-colors"></i>
+                                    </div>
+                                    <div>
+                                        <p className="text-xs font-mono text-gray-500 uppercase">Email Address</p>
+                                        <p className="text-white font-sans group-hover:text-neon-blue transition-colors">avishuparkar@gmail.com</p>
+                                    </div>
+                                </a>
+                                
+                                <a href="tel:+919359840622" className="flex items-center gap-4 group">
+                                    <div className="w-12 h-12 rounded-full border border-gray-800 flex items-center justify-center group-hover:border-neon-pink group-hover:shadow-[0_0_15px_rgba(255,0,234,0.3)] transition-all bg-dark-bg">
+                                        <i className="fa-solid fa-phone text-gray-400 group-hover:text-neon-pink transition-colors"></i>
+                                    </div>
+                                    <div>
+                                        <p className="text-xs font-mono text-gray-500 uppercase">Comm Link</p>
+                                        <p className="text-white font-sans group-hover:text-neon-pink transition-colors">+91 9359840622</p>
+                                    </div>
+                                </a>
+                                
+                                <div className="flex items-center gap-4 group">
+                                    <div className="w-12 h-12 rounded-full border border-gray-800 flex items-center justify-center group-hover:border-neon-purple group-hover:shadow-[0_0_15px_rgba(112,0,255,0.3)] transition-all bg-dark-bg">
+                                        <i className="fa-solid fa-location-dot text-gray-400 group-hover:text-neon-purple transition-colors"></i>
+                                    </div>
+                                    <div>
+                                        <p className="text-xs font-mono text-gray-500 uppercase">Coordinates</p>
+                                        <p className="text-white font-sans group-hover:text-neon-purple transition-colors">Bhandara, Maharashtra, India</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div className="flex gap-4 mt-12 pt-8 border-t border-gray-800/50">
+                                <a href="https://www.linkedin.com/in/avish-uparikar-871009380/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded bg-white/5 flex items-center justify-center hover:bg-[#0A66C2] hover:text-white transition-all text-gray-400">
+                                    <i className="fa-brands fa-linkedin-in"></i>
+                                </a>
+                                <a href="https://github.com/avishuparikar-afk" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded bg-white/5 flex items-center justify-center hover:bg-white hover:text-black transition-all text-gray-400">
+                                    <i className="fa-brands fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div className="lg:col-span-3 relative z-10">
+                            <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+                                <div className="grid md:grid-cols-2 gap-6">
+                                    <div className="relative group">
+                                        <input type="text" id="name" className="w-full bg-dark-bg/50 border border-gray-800 rounded-lg px-4 pt-6 pb-2 text-white focus:outline-none focus:border-neon-blue focus:ring-1 focus:ring-neon-blue peer transition-all" placeholder=" " />
+                                        <label htmlFor="name" className="absolute text-xs font-mono text-gray-500 top-2 left-4 peer-focus:text-neon-blue transition-colors uppercase">Identifier</label>
+                                    </div>
+                                    <div className="relative group">
+                                        <input type="email" id="email" className="w-full bg-dark-bg/50 border border-gray-800 rounded-lg px-4 pt-6 pb-2 text-white focus:outline-none focus:border-neon-pink focus:ring-1 focus:ring-neon-pink peer transition-all" placeholder=" " />
+                                        <label htmlFor="email" className="absolute text-xs font-mono text-gray-500 top-2 left-4 peer-focus:text-neon-pink transition-colors uppercase">Return Address</label>
+                                    </div>
+                                </div>
+                                
+                                <div className="relative group">
+                                    <input type="text" id="subject" className="w-full bg-dark-bg/50 border border-gray-800 rounded-lg px-4 pt-6 pb-2 text-white focus:outline-none focus:border-neon-purple focus:ring-1 focus:ring-neon-purple peer transition-all" placeholder=" " />
+                                    <label htmlFor="subject" className="absolute text-xs font-mono text-gray-500 top-2 left-4 peer-focus:text-neon-purple transition-colors uppercase">Subject Protocol</label>
+                                </div>
+                                
+                                <div className="relative group">
+                                    <textarea id="message" rows="5" className="w-full bg-dark-bg/50 border border-gray-800 rounded-lg px-4 pt-6 pb-2 text-white focus:outline-none focus:border-neon-blue focus:ring-1 focus:ring-neon-blue peer transition-all resize-none" placeholder=" "></textarea>
+                                    <label htmlFor="message" className="absolute text-xs font-mono text-gray-500 top-2 left-4 peer-focus:text-neon-blue transition-colors uppercase">Data Payload</label>
+                                </div>
+                                
+                                <button type="button" className="w-full py-4 bg-transparent border-2 border-neon-blue text-neon-blue font-mono font-bold tracking-widest rounded-lg hover:bg-neon-blue hover:text-dark-bg hover:shadow-[0_0_20px_rgba(0,243,255,0.6)] transition-all duration-300 relative overflow-hidden group">
+                                    <span className="relative z-10 flex items-center justify-center gap-2">
+                                        TRANSMIT DATA <i className="fa-solid fa-paper-plane group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform"></i>
+                                    </span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        const Footer = () => (
+            <footer className="border-t border-gray-900 py-8 text-center relative z-10 bg-dark-bg/80 backdrop-blur-md">
+                <div className="flex items-center justify-center gap-2 mb-4">
+                    <span className="text-white font-display font-black">AVISH</span>
+                    <span className="text-neon-blue font-display font-black">OS</span>
+                    <span className="text-xs font-mono text-gray-600 border border-gray-800 px-1 rounded">v2.0.26</span>
+                </div>
+                <p className="text-gray-600 font-mono text-xs">
+                    SYSTEM BUILT WITH REACT, THREE.JS, AND ANTIGRAVITY ENGINES.<br/>
+                    © 2026 AVISH UPARIKAR. ALL PROTOCOLS SECURED.
+                </p>
+            </footer>
+        );
+
+        // --- Main App Component ---
+
+        const App = () => {
+            const [loading, setLoading] = useState(true);
+
+            return (
+                <div className="selection:bg-neon-pink/30 selection:text-white">
+                    <CursorGlow />
+                    <MatrixRain />
+                    <ThreeBackground />
+                    
+                    <AnimatePresence mode="wait">
+                        {loading ? (
+                            <LoadingScreen key="loader" onComplete={() => setLoading(false)} />
+                        ) : (
+                            <motion.div 
+                                key="main"
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ duration: 1 }}
+                            >
+                                <NavBar />
+                                <main>
+                                    <HeroSection />
+                                    <AboutSection />
+                                    <EducationSection />
+                                    <SkillsSection />
+                                    <ProjectsSection />
+                                    <ContactSection />
+                                </main>
+                                <Footer />
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
